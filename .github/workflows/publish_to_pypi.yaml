@@ -1,0 +1,54 @@
+name: Publish Python distribution to PyPI
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    name: Build wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: Install build tools
+        run: python -m pip install --upgrade pip build
+
+      - name: Set version from release tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION="${TAG#v}"
+          sed -i "s/^__version__ = .*/__version__ = \"${VERSION}\"/" sqlalchemy-netezza/nzalchemy/__init__.py
+          grep '^__version__' sqlalchemy-netezza/nzalchemy/__init__.py
+
+      # setup.py reads ../README.md, which is not part of an sdist, so build the wheel only.
+      - name: Build wheel
+        working-directory: sqlalchemy-netezza
+        run: python -m build --wheel
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: python-package-distributions
+          path: sqlalchemy-netezza/dist/
+
+  publish-to-pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/nzalchemy
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

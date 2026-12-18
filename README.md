@@ -15,9 +15,9 @@ nzalchemy runs on top of pyodbc(over nzodbc) or nzpy as a dialect to bridge Nete
 
 Details of pyodbc pre-requisites and installation instruction can be found here: https://github.com/mkleehammer/pyodbc/wiki/Install 
 
-**Install Netezza OBDC(nzodbc) drivers**
+**Install Netezza ODBC(nzodbc) drivers**
 
-You will not be able to use pyodbc driver without installing Netezza OBDC drivers. This step is one of the pre-requisites to use pyodbc.
+You will not be able to use pyodbc driver without installing Netezza ODBC drivers. This step is one of the pre-requisites to use pyodbc.
 
 **Install and configure Netezza ODBC on Linux**
 
@@ -147,7 +147,7 @@ example:
 If you would like to see the detailed LICENSE click [here](LICENSE).
 
 ```text
-Copyright:: 2019-2020 IBM, Inc
+Copyright:: 2019-2026 IBM, Inc
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -212,7 +212,7 @@ for row in result:
 	print (row) 
 ```
 
-[issues]: https://github.com/IBM/repo-template/issues/new
+[issues]: https://github.com/IBM-Labs/nzalchemy/issues/new
 
 ## Apache Superset Integration
 
@@ -229,14 +229,14 @@ nzalchemy can be integrated with Apache Superset to create interactive dashboard
 
 	Install PostgreSQL driver (required for Superset's metadata database)
 
-	```python
+	```bash
 	pip install psycopg2-binary
 	```
 
 
 	Fix marshmallow compatibility
 
-	```python
+	```bash
 	pip install 'marshmallow<3.20'
 	```
 
@@ -263,7 +263,7 @@ nzalchemy can be integrated with Apache Superset to create interactive dashboard
 	Note: Make sure PostgreSQL is installed and running on your system.
 
 4. **Install nzalchemy**
-	```python
+	```bash
 	pip install nzalchemy
 	```
 
